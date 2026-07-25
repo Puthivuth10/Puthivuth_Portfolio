@@ -4,7 +4,7 @@ import { TypingText } from './typing-text'
 
 export function AboutSection() {
   return (
-    <section id="about" className="scroll-mt-24">
+    <section id="about" className="scroll-mt-28">
 
       <Reveal immediate delay={0}>
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
@@ -27,6 +27,7 @@ export function AboutSection() {
       </Reveal>
 
 
+
       <div className="mt-8 flex flex-wrap gap-3">
 
         <Reveal immediate delay={220} as="span" className="inline-flex">
@@ -47,26 +48,41 @@ export function AboutSection() {
       </div>
 
 
+
+
       <Reveal immediate delay={400} direction="scale">
 
         <div className="mt-10 rounded-2xl border border-border bg-card p-6 shadow-xl shadow-foreground/5 transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/5 md:p-8">
 
-          <div className="space-y-4 text-pretty leading-relaxed text-foreground/90">
 
-            <p>
-              I am a Data Science & Engineering student ( Hornor Program ) at Royal University of Phnom Penh, and English Department student at Institute of Foreign Languages. I am passionate about exploring Machine & Deep learning, Data analytics, Building intelligent & automation systems, Building IoT, exploring cloud server, and more.
-            </p>
+          <div className="space-y-5 text-pretty text-justify leading-relaxed tracking-wide text-foreground/90">
 
 
             <p>
-              I am enrolled in Department of English, for it will helps delivering my speech in professional ways, making the way I speak more convey.
+              I am a Data Science &amp; Engineering student (Honor Program) at
+              Royal University of Phnom Penh, and an English Department student
+              at Institute of Foreign Languages. I am passionate about exploring
+              Machine Learning, Deep Learning, Data Analytics, building
+              intelligent and automation systems, developing IoT solutions,
+              exploring cloud servers, and more.
             </p>
+
+
+
+            <p>
+              I am enrolled in the Department of English because it helps me
+              deliver my speeches in a more professional way, making my
+              communication more effective.
+            </p>
+
 
           </div>
+
 
         </div>
 
       </Reveal>
+
 
     </section>
   )
