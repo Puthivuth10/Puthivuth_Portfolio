@@ -7,7 +7,7 @@ const nextConfig = {
     unoptimized: true,
   },
   allowedDevOrigins: [
-    "169.254.83.107",
+    "100.86.81.1",
     "desktop-b4voljb.tailf87741.ts.net",
   ],
 };

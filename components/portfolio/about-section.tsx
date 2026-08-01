@@ -72,7 +72,7 @@ export function AboutSection() {
             <p>
               I am enrolled in the Department of English because it helps me
               deliver my speeches in a more professional way, making my
-              communication more effective.
+              communication more convey.
             </p>
 
 
