@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
+import { ChristmasStringLights } from './christmas-effects'
 
 const links = [
   { label: 'About', href: '#about' },
@@ -80,7 +81,7 @@ export function SiteNav() {
         {/* Scroll progress bar */}
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-primary via-chart-2 to-primary transition-transform duration-150 ease-out"
+          className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-gradient-to-r from-primary via-chart-4 to-chart-2 transition-transform duration-150 ease-out"
           style={{ transform: `scaleX(${progress})` }}
         />
 
@@ -157,6 +158,9 @@ export function SiteNav() {
           </button>
         </div>
       </nav>
+
+      {/* Festive twinkling fairy lights draped beneath the navbar */}
+      <ChristmasStringLights />
 
       {/* Mobile Menu */}
       {open && (

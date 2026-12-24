@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { SnowCap } from './christmas-effects'
 import {
   Anchor,
   Compass,
@@ -237,7 +238,9 @@ export function PersonalityBox() {
   }, [])
 
   return (
-    <div className="animate-bio-aurora glass-rim relative mt-8 overflow-hidden rounded-3xl border border-border/80 bg-card/80 backdrop-blur-md transition-shadow duration-300 hover:shadow-2xl hover:shadow-foreground/10 sm:mt-10">
+    <div className="relative mt-8 sm:mt-10">
+      <SnowCap className="absolute -top-2.5 left-4 right-4 z-20 w-[calc(100%-2rem)]" />
+      <div className="animate-bio-aurora glass-rim relative overflow-hidden rounded-3xl border border-border/80 bg-card/85 backdrop-blur-md transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/15">
       <div className="flex items-center justify-between border-b border-border/60 bg-background/35 px-5 py-3 sm:px-6 sm:py-3.5 md:px-8">
         <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
           <span className="size-1.5 rounded-full bg-muted-foreground/60" aria-hidden />
@@ -277,6 +280,7 @@ export function PersonalityBox() {
             </div>
           )
         })}
+      </div>
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail, Globe, Contact, Send } from 'lucide-react'
 import { Reveal } from './reveal'
 import { SpotlightCard } from './spotlight-card'
+import { SnowCap } from './christmas-effects'
 
 const contacts = [
   {
@@ -33,7 +34,9 @@ export function ContactSection() {
   return (
     <section id="contacts" className="scroll-mt-24">
       <Reveal direction="scale">
-        <div className="border-glow-frame shadow-xl shadow-foreground/5">
+        <div className="relative">
+          <SnowCap className="absolute -top-2.5 left-4 right-4 z-20 w-[calc(100%-2rem)]" />
+          <div className="border-glow-frame shadow-xl shadow-foreground/5">
           <div className="relative overflow-hidden bg-card/90 p-6 backdrop-blur-xl sm:p-8 md:p-12">
             <div
               aria-hidden
@@ -93,6 +96,7 @@ export function ContactSection() {
                 })}
               </div>
             </div>
+          </div>
           </div>
         </div>
       </Reveal>

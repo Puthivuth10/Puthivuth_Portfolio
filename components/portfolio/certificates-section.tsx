@@ -5,6 +5,7 @@ import { Award } from 'lucide-react'
 import { SectionHeading } from './projects-section'
 import { LightboxImage } from './lightbox-image'
 import { Reveal } from './reveal'
+import { SnowCap } from './christmas-effects'
 
 const CERTIFICATES_DIR = path.join(process.cwd(), 'public', 'certificates')
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif'])
@@ -99,7 +100,9 @@ export function CertificatesSection() {
         </Reveal>
       ) : (
         <Reveal delay={60}>
-          <div className="glass-rim mt-8 overflow-hidden rounded-3xl border border-border/80 bg-card/70 backdrop-blur-md">
+          <div className="relative mt-8">
+            <SnowCap className="absolute -top-2.5 left-4 right-4 z-20 w-[calc(100%-2rem)]" />
+            <div className="glass-rim overflow-hidden rounded-3xl border border-border/80 bg-card/78 backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-border/60 bg-background/35 px-5 py-3 sm:px-6">
               <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
                 <span className="size-1.5 rounded-full bg-primary/80" aria-hidden />
@@ -140,10 +143,10 @@ export function CertificatesSection() {
                     style={cardStyle}
                     className={`${cert.widthClass} relative rounded-xl border border-border/80 bg-card/95 p-2 pb-4 shadow-lg shadow-foreground/12 backdrop-blur-sm transition-all duration-300 ease-out [transform:translate(var(--cert-x),var(--cert-y))_rotate(var(--cert-rot))] group-hover/cert:border-primary/40 group-hover/cert:shadow-2xl group-hover/cert:shadow-primary/20 group-hover/cert:[transform:translate(0px,0px)_rotate(0deg)_scale(1.08)] group-focus-within/cert:shadow-2xl group-focus-within/cert:[transform:translate(0px,0px)_rotate(0deg)_scale(1.08)] sm:p-2.5 sm:pb-5`}
                   >
-                    {/* Cozy masking-tape strip */}
+                    {/* Cozy candy-cane masking-tape strip */}
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-12 -translate-x-1/2 -rotate-2 rounded-[2px] border border-primary/15 bg-accent/80 shadow-sm backdrop-blur-sm"
+                      className="candy-tape pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-12 -translate-x-1/2 -rotate-2 rounded-[2px] border border-primary/25 shadow-sm"
                     />
                     <div className="overflow-hidden rounded-lg bg-secondary">
                       <LightboxImage
@@ -157,6 +160,7 @@ export function CertificatesSection() {
               </Reveal>
             )
           })}
+            </div>
             </div>
           </div>
         </Reveal>

@@ -3,6 +3,7 @@ import { Database, Cpu } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { SectionHeading } from './projects-section'
 import { Reveal } from './reveal'
+import { SnowCap } from './christmas-effects'
 
 type SkillSize = 'sm' | 'md' | 'lg'
 
@@ -295,7 +296,9 @@ export function SkillsSection() {
       </Reveal>
 
       <Reveal delay={60}>
-        <div className="glass-rim mt-8 overflow-hidden rounded-3xl border border-border/80 bg-card/75 backdrop-blur-md">
+        <div className="relative mt-8">
+          <SnowCap className="absolute -top-2.5 left-4 right-4 z-20 w-[calc(100%-2rem)]" />
+          <div className="glass-rim overflow-hidden rounded-3xl border border-border/80 bg-card/80 backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-border/60 bg-background/35 px-5 py-3 sm:px-6">
             <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
               <span className="size-1.5 rounded-full bg-primary/80" aria-hidden />
@@ -370,6 +373,7 @@ export function SkillsSection() {
           )
         })}
           </ul>
+          </div>
         </div>
       </Reveal>
     </section>

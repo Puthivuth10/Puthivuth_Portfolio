@@ -407,6 +407,18 @@ export function CursorMouse() {
 
             {/* Cute pink nose */}
             <circle cx="15.8" cy="0" r="1.55" fill="#E4889A" />
+
+            {/* Tiny festive Santa hat perched on the mouse! */}
+            <path d="M 3.5 -3.6 L 9.5 -2.2 L 1.2 1.8 Z" fill="#DC2626" />
+            <ellipse
+              cx="6.4"
+              cy="-2.9"
+              rx="3.7"
+              ry="1.35"
+              transform="rotate(14 6.4 -2.9)"
+              fill="#FFFFFF"
+            />
+            <circle cx="0.6" cy="2.1" r="1.5" fill="#FFFFFF" />
           </g>
         </svg>
       </div>
