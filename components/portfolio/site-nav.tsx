@@ -11,6 +11,7 @@ const links = [
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Achievements', href: '#achievements' },
+  { label: 'Certificates', href: '#certificates' },
   { label: 'Experiences', href: '#experiences' },
   { label: 'Contacts', href: '#contacts' },
 ]

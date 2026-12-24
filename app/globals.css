@@ -191,6 +191,25 @@
   }
 }
 
+@keyframes skill-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(var(--sfloat-x, 6px), var(--sfloat-y, -10px), 0)
+      rotate(var(--sfloat-rot, 2.5deg));
+  }
+  66% {
+    transform: translate3d(
+        calc(var(--sfloat-x, 6px) * -0.7),
+        calc(var(--sfloat-y, -10px) * -0.6),
+        0
+      )
+      rotate(calc(var(--sfloat-rot, 2.5deg) * -0.8));
+  }
+}
+
 .animate-float {
   animation: float 18s ease-in-out infinite;
 }
@@ -203,6 +222,11 @@
   animation: pulse-dot 2.5s ease-in-out infinite;
 }
 
+.animate-skill-float {
+  animation: skill-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -210,7 +234,8 @@
 
   .animate-float,
   .animate-float-delayed,
-  .animate-pulse-dot {
+  .animate-pulse-dot,
+  .animate-skill-float {
     animation: none;
   }
 }

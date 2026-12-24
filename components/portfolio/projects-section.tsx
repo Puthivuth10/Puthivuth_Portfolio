@@ -2,7 +2,6 @@ import { BarChart3, AudioLines, Baby, CalendarCheck } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { LightboxImage } from './lightbox-image'
 import { Reveal } from './reveal'
-import { ScanLine } from 'lucide-react'
 
 type Project = {
   title: string
@@ -51,14 +50,6 @@ const projects: Project[] = [
     description:
       'Helps customers book rooms with ease and no time conflicts, letting them book from home and select the right date and time.',
     features: ['Book from home', 'Date & time selection', 'Conflict-free scheduling'],
-  },
-  {
-    title: 'ID Card Detection System',
-    icon: ScanLine,
-    image: '/projects/ID-Detection.png',
-    description:
-      'Helps users detect ID cards and extract information into categories, making it easier to manage and organize data.',
-    features: ['ID Detection', 'Extracting information into categories',],
   },
 ]
 

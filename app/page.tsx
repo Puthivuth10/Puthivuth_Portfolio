@@ -3,6 +3,7 @@ import { AboutSection } from '@/components/portfolio/about-section'
 import { ProjectsSection } from '@/components/portfolio/projects-section'
 import { SkillsSection } from '@/components/portfolio/skills-section'
 import { AchievementsSection } from '@/components/portfolio/achievements-section'
+import { CertificatesSection } from '@/components/portfolio/certificates-section'
 import { ExperiencesSection } from '@/components/portfolio/experiences-section'
 import { ContactSection } from '@/components/portfolio/contact-section'
 import { PageBackground } from '@/components/portfolio/page-background'
@@ -19,6 +20,7 @@ export default function Page() {
           <ProjectsSection />
           <SkillsSection />
           <AchievementsSection />
+          <CertificatesSection />
           <ExperiencesSection />
           <ContactSection />
         </div>

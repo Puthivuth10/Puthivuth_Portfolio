@@ -1,63 +1,357 @@
+import type { CSSProperties } from 'react'
 import { Database, Cpu } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { SectionHeading } from './projects-section'
 import { Reveal } from './reveal'
 
+type SkillSize = 'sm' | 'md' | 'lg'
+
 type Skill = {
   name: string
   logo?: string
   icon?: LucideIcon
+  offsetX: number
+  offsetY: number
+  rot: number
+  size: SkillSize
+  floatX: number
+  floatY: number
+  floatRot: number
+  duration: number
+  delay: number
 }
 
 const skills: Skill[] = [
-  { name: 'C', logo: '/logos/c.svg' },
-  { name: 'C++', logo: '/logos/cpp.svg' },
-  { name: 'Python', logo: '/logos/python.svg' },
-  { name: 'SQL', icon: Database },
-  { name: 'Postgres', logo: '/logos/postgres.svg' },
-  { name: 'Docker', logo: '/logos/docker.svg' },
-  { name: 'React js', logo: '/logos/react.svg' },
-  { name: 'Next js', logo: '/logos/nextjs.svg' },
-  { name: 'HTML', logo: '/logos/html.svg' },
-  { name: 'Ubuntu', logo: '/logos/ubuntu.svg' },
-  { name: 'PowerBI', logo: '/logos/powerbi.svg' },
-  { name: 'Arena', logo: '/logos/arena.png' },
-  { name: 'IoT', icon: Cpu },
+  {
+    name: 'HTML',
+    logo: '/logos/html.svg',
+    offsetX: -6,
+    offsetY: 8,
+    rot: -8,
+    size: 'sm',
+    floatX: -4,
+    floatY: -8,
+    floatRot: -3.5,
+    duration: 5.5,
+    delay: -0.9,
+  },
+  {
+    name: 'React js',
+    logo: '/logos/react.svg',
+    offsetX: 4,
+    offsetY: -10,
+    rot: 6,
+    size: 'md',
+    floatX: -6,
+    floatY: -9,
+    floatRot: -3,
+    duration: 6.4,
+    delay: -2.8,
+  },
+  {
+    name: 'Microsoft Fabric',
+    logo: '/logos/microsoft-fabric.svg',
+    offsetX: -2,
+    offsetY: 6,
+    rot: -4,
+    size: 'lg',
+    floatX: 5,
+    floatY: -8,
+    floatRot: 2.5,
+    duration: 7.5,
+    delay: -0.4,
+  },
+  {
+    name: 'n8n',
+    logo: '/logos/n8n.svg',
+    offsetX: 8,
+    offsetY: -8,
+    rot: 9,
+    size: 'md',
+    floatX: -5,
+    floatY: -10,
+    floatRot: -4,
+    duration: 6.0,
+    delay: -1.7,
+  },
+  {
+    name: 'C',
+    logo: '/logos/c.svg',
+    offsetX: -8,
+    offsetY: -6,
+    rot: -9,
+    size: 'sm',
+    floatX: 4,
+    floatY: -7,
+    floatRot: 3.5,
+    duration: 5.8,
+    delay: -3.4,
+  },
+  {
+    name: 'Machine Learning',
+    logo: '/logos/machine-learning.png',
+    offsetX: 2,
+    offsetY: 9,
+    rot: 4,
+    size: 'lg',
+    floatX: -6,
+    floatY: -9,
+    floatRot: -2.5,
+    duration: 7.8,
+    delay: -3.1,
+  },
+  {
+    name: 'Python',
+    logo: '/logos/python.svg',
+    offsetX: -4,
+    offsetY: -8,
+    rot: -5,
+    size: 'lg',
+    floatX: 5,
+    floatY: -10,
+    floatRot: 3,
+    duration: 7.2,
+    delay: -1.2,
+  },
+  {
+    name: 'IoT',
+    icon: Cpu,
+    offsetX: 6,
+    offsetY: 10,
+    rot: 8,
+    size: 'sm',
+    floatX: 5,
+    floatY: -8,
+    floatRot: -3.5,
+    duration: 5.9,
+    delay: -2.9,
+  },
+  {
+    name: 'Next js',
+    logo: '/logos/nextjs.svg',
+    offsetX: -6,
+    offsetY: 6,
+    rot: -6,
+    size: 'md',
+    floatX: 6,
+    floatY: -9,
+    floatRot: 3.5,
+    duration: 6.8,
+    delay: -0.6,
+  },
+  {
+    name: 'SQL',
+    icon: Database,
+    offsetX: 4,
+    offsetY: -9,
+    rot: 7,
+    size: 'sm',
+    floatX: 5,
+    floatY: -9,
+    floatRot: 3,
+    duration: 6.1,
+    delay: -1.9,
+  },
+  {
+    name: 'Data Analytics',
+    logo: '/logos/data-analytics.png',
+    offsetX: -2,
+    offsetY: 8,
+    rot: -5,
+    size: 'md',
+    floatX: 6,
+    floatY: -9,
+    floatRot: 3,
+    duration: 6.7,
+    delay: -4.2,
+  },
+  {
+    name: 'Docker',
+    logo: '/logos/docker.svg',
+    offsetX: 6,
+    offsetY: -6,
+    rot: 6,
+    size: 'md',
+    floatX: 6,
+    floatY: -7,
+    floatRot: 3,
+    duration: 6.6,
+    delay: -2.2,
+  },
+  {
+    name: 'Arena',
+    logo: '/logos/arena.png',
+    offsetX: -8,
+    offsetY: -10,
+    rot: -7,
+    size: 'sm',
+    floatX: -4,
+    floatY: -10,
+    floatRot: 3.5,
+    duration: 6.2,
+    delay: -1.5,
+  },
+  {
+    name: 'Postgres',
+    logo: '/logos/postgres.svg',
+    offsetX: 2,
+    offsetY: 7,
+    rot: 5,
+    size: 'md',
+    floatX: -6,
+    floatY: -8,
+    floatRot: -3,
+    duration: 7.0,
+    delay: -5.0,
+  },
+  {
+    name: 'Data Warehousing(ETL)',
+    logo: '/logos/data-warehouse.png',
+    offsetX: -4,
+    offsetY: -7,
+    rot: -3,
+    size: 'md',
+    floatX: -5,
+    floatY: -8,
+    floatRot: -2.5,
+    duration: 8.1,
+    delay: -2.3,
+  },
+  {
+    name: 'C++',
+    logo: '/logos/cpp.svg',
+    offsetX: 6,
+    offsetY: 8,
+    rot: 7,
+    size: 'md',
+    floatX: -5,
+    floatY: -8,
+    floatRot: -2.5,
+    duration: 7.6,
+    delay: -4.1,
+  },
+  {
+    name: 'PowerBI',
+    logo: '/logos/powerbi.svg',
+    offsetX: -6,
+    offsetY: -6,
+    rot: -6,
+    size: 'md',
+    floatX: 6,
+    floatY: -7,
+    floatRot: -3,
+    duration: 7.4,
+    delay: -4.5,
+  },
+  {
+    name: 'Ubuntu',
+    logo: '/logos/ubuntu.svg',
+    offsetX: 6,
+    offsetY: 6,
+    rot: 8,
+    size: 'sm',
+    floatX: -5,
+    floatY: -8,
+    floatRot: 2.5,
+    duration: 6.9,
+    delay: -3.7,
+  },
 ]
+
+const sizeStyles: Record<
+  SkillSize,
+  { card: string; iconWrap: string; img: string; lucide: string; label: string }
+> = {
+  sm: {
+    card: 'gap-2 px-3 py-2 rounded-xl',
+    iconWrap: 'size-6',
+    img: 'size-5',
+    lucide: 'size-4',
+    label: 'text-xs sm:text-sm',
+  },
+  md: {
+    card: 'gap-2.5 px-3.5 py-2.5 rounded-2xl',
+    iconWrap: 'size-7',
+    img: 'size-6',
+    lucide: 'size-5',
+    label: 'text-sm',
+  },
+  lg: {
+    card: 'gap-3 px-4 py-3 rounded-2xl',
+    iconWrap: 'size-9',
+    img: 'size-8',
+    lucide: 'size-6',
+    label: 'text-sm sm:text-base font-semibold',
+  },
+}
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="scroll-mt-24">
+    <section id="skills" className="scroll-mt-24 overflow-x-clip">
       <Reveal>
         <SectionHeading eyebrow="Toolbox" title="Skills" />
       </Reveal>
-      <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+
+      <ul className="relative mt-8 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-3.5 px-2 py-8 sm:gap-x-3.5 sm:gap-y-4">
         {skills.map((skill, index) => {
           const Icon = skill.icon
+          const styles = sizeStyles[skill.size]
+
+          const posStyle = {
+            '--soff-x': `${skill.offsetX}px`,
+            '--soff-y': `${skill.offsetY}px`,
+          } as CSSProperties
+
+          const floatStyle = {
+            '--sfloat-x': `${skill.floatX}px`,
+            '--sfloat-y': `${skill.floatY}px`,
+            '--sfloat-rot': `${skill.floatRot}deg`,
+            animationDuration: `${skill.duration}s`,
+            animationDelay: `${skill.delay}s`,
+          } as CSSProperties
+
+          const cardStyle = {
+            '--srot': `${skill.rot}deg`,
+          } as CSSProperties
+
           return (
-            <Reveal
+            <li
               key={skill.name}
-              as="li"
-              delay={index * 50}
-              direction="scale"
-              className="group flex items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-md hover:shadow-primary/5"
+              style={posStyle}
+              className="group relative [transform:translate(var(--soff-x),var(--soff-y))] hover:z-30 focus-within:z-30"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                {skill.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={skill.logo || '/placeholder.svg'}
-                    alt={`${skill.name} logo`}
-                    width={32}
-                    height={32}
-                    className="size-8 object-contain"
-                  />
-                ) : Icon ? (
-                  <Icon className="size-7 text-primary" />
-                ) : null}
-              </span>
-              <span className="text-sm font-medium text-foreground">{skill.name}</span>
-            </Reveal>
+              <Reveal delay={index * 45} direction="scale">
+                <div
+                  style={floatStyle}
+                  className="animate-skill-float group-hover:[animation-play-state:paused]"
+                >
+                  <div
+                    style={cardStyle}
+                    className={`flex items-center border border-border bg-card/90 shadow-md shadow-foreground/8 backdrop-blur-sm transition-all duration-300 ease-out [transform:rotate(var(--srot))] group-hover:border-primary/40 group-hover:bg-card group-hover:shadow-xl group-hover:shadow-primary/15 group-hover:[transform:rotate(0deg)_scale(1.1)] ${styles.card}`}
+                  >
+                    <span
+                      className={`flex shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-110 ${styles.iconWrap}`}
+                    >
+                      {skill.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={skill.logo || '/placeholder.svg'}
+                          alt={`${skill.name} logo`}
+                          width={32}
+                          height={32}
+                          className={`object-contain ${styles.img}`}
+                        />
+                      ) : Icon ? (
+                        <Icon className={`text-primary ${styles.lucide}`} />
+                      ) : null}
+                    </span>
+                    <span className={`whitespace-nowrap font-medium text-foreground ${styles.label}`}>
+                      {skill.name}
+                    </span>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
           )
         })}
       </ul>
