@@ -285,6 +285,8 @@ const sizeStyles: Record<
   },
 }
 
+const floatVariants = ['animate-skill-float', 'animate-skill-orbit', 'animate-skill-bob'] as const
+
 export function SkillsSection() {
   return (
     <section id="skills" className="scroll-mt-24 overflow-x-clip">
@@ -292,10 +294,23 @@ export function SkillsSection() {
         <SectionHeading eyebrow="Toolbox" title="Skills" />
       </Reveal>
 
-      <ul className="relative mt-8 flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-3.5 px-2 py-8 sm:gap-x-3.5 sm:gap-y-4">
+      <Reveal delay={60}>
+        <div className="glass-rim mt-8 overflow-hidden rounded-3xl border border-border/80 bg-card/75 backdrop-blur-md">
+          <div className="flex items-center justify-between border-b border-border/60 bg-background/35 px-5 py-3 sm:px-6">
+            <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
+              <span className="size-1.5 rounded-full bg-primary/80" aria-hidden />
+              Tech Stack
+            </span>
+            <span className="font-mono text-[11px] text-muted-foreground/80">
+              {skills.length} tools
+            </span>
+          </div>
+
+          <ul className="pinboard-surface relative flex w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-3 px-3 py-8 sm:gap-x-3.5 sm:gap-y-4 sm:px-6 sm:py-10">
         {skills.map((skill, index) => {
           const Icon = skill.icon
           const styles = sizeStyles[skill.size]
+          const floatClass = floatVariants[index % floatVariants.length]
 
           const posStyle = {
             '--soff-x': `${skill.offsetX}px`,
@@ -303,10 +318,10 @@ export function SkillsSection() {
           } as CSSProperties
 
           const floatStyle = {
-            '--sfloat-x': `${skill.floatX}px`,
-            '--sfloat-y': `${skill.floatY}px`,
-            '--sfloat-rot': `${skill.floatRot}deg`,
-            animationDuration: `${skill.duration}s`,
+            '--sfloat-x': `${skill.floatX * 2}px`,
+            '--sfloat-y': `${skill.floatY * 2}px`,
+            '--sfloat-rot': `${skill.floatRot * 1.9}deg`,
+            animationDuration: `${Math.max(3.2, skill.duration * 0.62)}s`,
             animationDelay: `${skill.delay}s`,
           } as CSSProperties
 
@@ -323,11 +338,11 @@ export function SkillsSection() {
               <Reveal delay={index * 45} direction="scale">
                 <div
                   style={floatStyle}
-                  className="animate-skill-float group-hover:[animation-play-state:paused]"
+                  className={`${floatClass} group-hover:[animation-play-state:paused]`}
                 >
                   <div
                     style={cardStyle}
-                    className={`flex items-center border border-border bg-card/90 shadow-md shadow-foreground/8 backdrop-blur-sm transition-all duration-300 ease-out [transform:rotate(var(--srot))] group-hover:border-primary/40 group-hover:bg-card group-hover:shadow-xl group-hover:shadow-primary/15 group-hover:[transform:rotate(0deg)_scale(1.1)] ${styles.card}`}
+                    className={`glass-rim flex items-center border border-border/80 bg-card/90 backdrop-blur-md transition-all duration-300 ease-out [transform:rotate(var(--srot))] group-hover:border-primary/45 group-hover:bg-card group-hover:shadow-xl group-hover:shadow-primary/20 group-hover:[transform:rotate(0deg)_scale(1.1)] ${styles.card}`}
                   >
                     <span
                       className={`flex shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-110 ${styles.iconWrap}`}
@@ -354,7 +369,9 @@ export function SkillsSection() {
             </li>
           )
         })}
-      </ul>
+          </ul>
+        </div>
+      </Reveal>
     </section>
   )
 }

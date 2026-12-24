@@ -50,109 +50,109 @@
 
 :root {
   color-scheme: light;
-  --background: oklch(0.985 0.003 250);
-  --foreground: oklch(0.21 0.015 255);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.015 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.015 255);
-  --primary: oklch(0.5 0.13 250);
-  --primary-foreground: oklch(0.99 0.005 250);
-  --secondary: oklch(0.955 0.006 250);
-  --secondary-foreground: oklch(0.3 0.02 255);
-  --muted: oklch(0.955 0.006 250);
-  --muted-foreground: oklch(0.52 0.02 255);
-  --accent: oklch(0.94 0.03 250);
-  --accent-foreground: oklch(0.4 0.1 250);
+  --background: oklch(0.972 0.014 78);
+  --foreground: oklch(0.22 0.022 260);
+  --card: oklch(0.992 0.007 80);
+  --card-foreground: oklch(0.22 0.022 260);
+  --popover: oklch(0.992 0.007 80);
+  --popover-foreground: oklch(0.22 0.022 260);
+  --primary: oklch(0.58 0.145 45);
+  --primary-foreground: oklch(0.99 0.008 80);
+  --secondary: oklch(0.935 0.018 75);
+  --secondary-foreground: oklch(0.28 0.025 255);
+  --muted: oklch(0.935 0.018 75);
+  --muted-foreground: oklch(0.47 0.024 255);
+  --accent: oklch(0.925 0.04 58);
+  --accent-foreground: oklch(0.42 0.12 42);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.008 250);
-  --input: oklch(0.9 0.008 250);
-  --ring: oklch(0.5 0.13 250);
-  --chart-1: oklch(0.5 0.13 250);
-  --chart-2: oklch(0.62 0.12 220);
-  --chart-3: oklch(0.68 0.13 180);
-  --chart-4: oklch(0.72 0.14 90);
-  --chart-5: oklch(0.65 0.18 40);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0.003 250);
-  --sidebar-foreground: oklch(0.21 0.015 255);
-  --sidebar-primary: oklch(0.5 0.13 250);
-  --sidebar-primary-foreground: oklch(0.99 0.005 250);
-  --sidebar-accent: oklch(0.94 0.03 250);
-  --sidebar-accent-foreground: oklch(0.4 0.1 250);
-  --sidebar-border: oklch(0.9 0.008 250);
-  --sidebar-ring: oklch(0.5 0.13 250);
+  --border: oklch(0.88 0.02 72);
+  --input: oklch(0.88 0.02 72);
+  --ring: oklch(0.58 0.145 45);
+  --chart-1: oklch(0.58 0.145 45);
+  --chart-2: oklch(0.6 0.1 190);
+  --chart-3: oklch(0.56 0.11 268);
+  --chart-4: oklch(0.72 0.13 85);
+  --chart-5: oklch(0.65 0.14 25);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.972 0.014 78);
+  --sidebar-foreground: oklch(0.22 0.022 260);
+  --sidebar-primary: oklch(0.58 0.145 45);
+  --sidebar-primary-foreground: oklch(0.99 0.008 80);
+  --sidebar-accent: oklch(0.925 0.04 58);
+  --sidebar-accent-foreground: oklch(0.42 0.12 42);
+  --sidebar-border: oklch(0.88 0.02 72);
+  --sidebar-ring: oklch(0.58 0.145 45);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.155 0.018 268);
+  --foreground: oklch(0.945 0.016 80);
+  --card: oklch(0.205 0.02 268);
+  --card-foreground: oklch(0.945 0.016 80);
+  --popover: oklch(0.205 0.02 268);
+  --popover-foreground: oklch(0.945 0.016 80);
+  --primary: oklch(0.77 0.145 64);
+  --primary-foreground: oklch(0.18 0.02 265);
+  --secondary: oklch(0.265 0.024 268);
+  --secondary-foreground: oklch(0.92 0.015 80);
+  --muted: oklch(0.255 0.022 268);
+  --muted-foreground: oklch(0.72 0.02 255);
+  --accent: oklch(0.29 0.032 266);
+  --accent-foreground: oklch(0.86 0.115 66);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: oklch(0.92 0.015 80 / 12%);
+  --input: oklch(0.92 0.015 80 / 16%);
+  --ring: oklch(0.77 0.145 64);
+  --chart-1: oklch(0.77 0.145 64);
+  --chart-2: oklch(0.68 0.11 190);
+  --chart-3: oklch(0.64 0.13 280);
+  --chart-4: oklch(0.8 0.12 95);
+  --chart-5: oklch(0.7 0.15 35);
+  --sidebar: oklch(0.205 0.02 268);
+  --sidebar-foreground: oklch(0.945 0.016 80);
+  --sidebar-primary: oklch(0.77 0.145 64);
+  --sidebar-primary-foreground: oklch(0.18 0.02 265);
+  --sidebar-accent: oklch(0.29 0.032 266);
+  --sidebar-accent-foreground: oklch(0.86 0.115 66);
+  --sidebar-border: oklch(0.92 0.015 80 / 12%);
+  --sidebar-ring: oklch(0.77 0.145 64);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.155 0.018 268);
+    --foreground: oklch(0.945 0.016 80);
+    --card: oklch(0.205 0.02 268);
+    --card-foreground: oklch(0.945 0.016 80);
+    --popover: oklch(0.205 0.02 268);
+    --popover-foreground: oklch(0.945 0.016 80);
+    --primary: oklch(0.77 0.145 64);
+    --primary-foreground: oklch(0.18 0.02 265);
+    --secondary: oklch(0.265 0.024 268);
+    --secondary-foreground: oklch(0.92 0.015 80);
+    --muted: oklch(0.255 0.022 268);
+    --muted-foreground: oklch(0.72 0.02 255);
+    --accent: oklch(0.29 0.032 266);
+    --accent-foreground: oklch(0.86 0.115 66);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --border: oklch(0.92 0.015 80 / 12%);
+    --input: oklch(0.92 0.015 80 / 16%);
+    --ring: oklch(0.77 0.145 64);
+    --chart-1: oklch(0.77 0.145 64);
+    --chart-2: oklch(0.68 0.11 190);
+    --chart-3: oklch(0.64 0.13 280);
+    --chart-4: oklch(0.8 0.12 95);
+    --chart-5: oklch(0.7 0.15 35);
+    --sidebar: oklch(0.205 0.02 268);
+    --sidebar-foreground: oklch(0.945 0.016 80);
+    --sidebar-primary: oklch(0.77 0.145 64);
+    --sidebar-primary-foreground: oklch(0.18 0.02 265);
+    --sidebar-accent: oklch(0.29 0.032 266);
+    --sidebar-accent-foreground: oklch(0.86 0.115 66);
+    --sidebar-border: oklch(0.92 0.015 80 / 12%);
+    --sidebar-ring: oklch(0.77 0.145 64);
   }
 }
 
@@ -166,6 +166,32 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Custom Swiss cheese cursor on desktop pointer devices */
+  @media (hover: hover) and (pointer: fine) {
+    html,
+    body {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 3 L27 12 L24 25 L4 19 Z' fill='%23E5A31E' stroke='%236B3F0A' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M2 3 L20 2 L27 12 L5 13 Z' fill='%23FFD85A' stroke='%236B3F0A' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='17.5' r='2.3' fill='%23BA750E'/%3E%3Ccircle cx='19.5' cy='20' r='2.6' fill='%23BA750E'/%3E%3Ccircle cx='15.5' cy='14.8' r='1.35' fill='%23BA750E'/%3E%3Cellipse cx='15.5' cy='7.5' rx='2.4' ry='1.2' fill='%23EEB224'/%3E%3Ccircle cx='21.5' cy='9.5' r='1.1' fill='%23EEB224'/%3E%3C/svg%3E") 2 3, auto;
+    }
+
+    a,
+    button,
+    [role='button'],
+    [role='tab'] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 3 L28 11 L25 25 L4 19 Z' fill='%23F4B429' stroke='%236B3F0A' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M2 3 L21 1 L28 11 L5 12.5 Z' fill='%23FFE57A' stroke='%236B3F0A' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='17.5' r='2.3' fill='%23C67E10'/%3E%3Ccircle cx='20' cy='20' r='2.7' fill='%23C67E10'/%3E%3Ccircle cx='15.5' cy='14.5' r='1.4' fill='%23C67E10'/%3E%3Cellipse cx='16' cy='7' rx='2.5' ry='1.2' fill='%23F6BE31'/%3E%3Ccircle cx='22' cy='9' r='1.15' fill='%23F6BE31'/%3E%3C/svg%3E") 2 3, pointer;
+    }
+
+    input,
+    textarea {
+      cursor: text;
+    }
+  }
+}
+
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
 }
 
 @keyframes float {
@@ -181,33 +207,317 @@
   }
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    transform: scale(1);
+@keyframes mote-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
   }
-  50% {
-    transform: scale(1.2);
+  18% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--mote-drift, 20px), -220px, 0) scale(1.15);
+    opacity: 0;
   }
 }
 
+@keyframes glow-spin {
+  to {
+    --glow-angle: 360deg;
+  }
+}
+
+@keyframes ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--primary) 45%, transparent);
+  }
+  50% {
+    transform: scale(1.22);
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--primary) 0%, transparent);
+  }
+}
+
+@keyframes greeting-float {
+  0%,
+  100% {
+    transform: translate3d(-4px, 2px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(6px, -9px, 0) rotate(2deg);
+  }
+}
+
+@keyframes name-float {
+  0%,
+  100% {
+    transform: translate3d(-3px, 2px, 0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate3d(4px, -9px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes shimmer-text {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes bio-aurora {
+  0%,
+  100% {
+    box-shadow: 0 12px 32px -12px color-mix(in oklch, var(--foreground) 8%, transparent);
+  }
+  50% {
+    box-shadow: 0 22px 48px -16px color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+}
+
+/* Skills - 3 distinct floating paths */
 @keyframes skill-float {
   0%,
   100% {
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
   33% {
-    transform: translate3d(var(--sfloat-x, 6px), var(--sfloat-y, -10px), 0)
-      rotate(var(--sfloat-rot, 2.5deg));
+    transform: translate3d(var(--sfloat-x, 10px), var(--sfloat-y, -14px), 0)
+      rotate(var(--sfloat-rot, 4deg));
   }
   66% {
     transform: translate3d(
-        calc(var(--sfloat-x, 6px) * -0.7),
-        calc(var(--sfloat-y, -10px) * -0.6),
+        calc(var(--sfloat-x, 10px) * -0.7),
+        calc(var(--sfloat-y, -14px) * -0.6),
         0
       )
-      rotate(calc(var(--sfloat-rot, 2.5deg) * -0.8));
+      rotate(calc(var(--sfloat-rot, 4deg) * -0.8));
   }
+}
+
+@keyframes skill-orbit {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(var(--sfloat-x, 12px), calc(var(--sfloat-y, -16px) * 0.6), 0)
+      rotate(var(--sfloat-rot, 5deg));
+  }
+  50% {
+    transform: translate3d(0, var(--sfloat-y, -16px), 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--sfloat-x, 12px) * -1), calc(var(--sfloat-y, -16px) * 0.4), 0)
+      rotate(calc(var(--sfloat-rot, 5deg) * -1));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes skill-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 5px, 0) scale(0.98) rotate(-1.8deg);
+  }
+  50% {
+    transform: translate3d(0, var(--sfloat-y, -16px), 0) scale(1.05) rotate(1.8deg);
+  }
+}
+
+/* Certificates - calm pinboard breeze sway from top edge */
+@keyframes cert-breeze-a {
+  0%,
+  100% {
+    transform: rotate(-3.2deg) translateY(3px);
+  }
+  50% {
+    transform: rotate(3.6deg) translateY(-7px);
+  }
+}
+
+@keyframes cert-breeze-b {
+  0%,
+  100% {
+    transform: rotate(3deg) translateY(-5px);
+  }
+  50% {
+    transform: rotate(-3.8deg) translateY(4px);
+  }
+}
+
+@keyframes cert-breeze-c {
+  0%,
+  100% {
+    transform: translate3d(-5px, 3px, 0) rotate(-2.2deg);
+  }
+  50% {
+    transform: translate3d(5px, -8px, 0) rotate(2.8deg);
+  }
+}
+
+@keyframes cert-empty-award {
+  0%,
+  100% {
+    transform: rotate(-8deg) translateY(2px);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-6px);
+  }
+}
+
+@keyframes badge-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes twinkle-star {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(22deg);
+  }
+}
+
+@keyframes card-levitate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes radar-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Animated rotating border sheen for signature cards */
+.border-glow-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    color-mix(in oklch, var(--border) 65%, transparent) 0deg,
+    color-mix(in oklch, var(--border) 65%, transparent) 190deg,
+    color-mix(in oklch, var(--primary) 80%, transparent) 245deg,
+    color-mix(in oklch, var(--chart-2) 65%, transparent) 295deg,
+    color-mix(in oklch, var(--border) 65%, transparent) 360deg
+  );
+  animation: glow-spin 7.5s linear infinite;
+}
+
+.border-glow-frame > * {
+  border-radius: calc(1.5rem - 1.5px);
+}
+
+/* Gold metallic rotating border frame for 1st Place champion cards */
+.gold-glow-frame {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 1.75px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    color-mix(in oklch, oklch(0.8 0.14 82) 30%, var(--border)) 0deg,
+    color-mix(in oklch, oklch(0.8 0.14 82) 30%, var(--border)) 180deg,
+    oklch(0.82 0.17 85) 235deg,
+    oklch(0.95 0.08 95) 265deg,
+    oklch(0.76 0.16 68) 300deg,
+    color-mix(in oklch, oklch(0.8 0.14 82) 30%, var(--border)) 360deg
+  );
+  animation: glow-spin 5.5s linear infinite;
+}
+
+.gold-glow-frame > * {
+  border-radius: calc(1.5rem - 1.75px);
+}
+
+.animate-eq-bar {
+  animation: eq-bar 1.15s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.animate-twinkle {
+  animation: twinkle-star 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-card-levitate {
+  animation: card-levitate 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-radar-ping {
+  animation: radar-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Subtle tactile frosted glass top rim */
+.glass-rim {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklch, white 55%, transparent),
+    0 10px 30px -14px color-mix(in oklch, var(--foreground) 12%, transparent);
+}
+
+.dark .glass-rim {
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklch, white 12%, transparent),
+    0 14px 36px -14px color-mix(in oklch, black 48%, transparent);
+}
+
+/* Subtle blueprint pinboard grid for showcase containers */
+.pinboard-surface {
+  background-image:
+    radial-gradient(color-mix(in oklch, var(--primary) 16%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--primary) 9%, transparent), transparent 70%);
+  background-size: 22px 22px, 100% 100%;
 }
 
 .animate-float {
@@ -218,13 +528,106 @@
   animation: float 22s ease-in-out infinite reverse;
 }
 
+.animate-mote {
+  animation: mote-rise 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 .animate-pulse-dot {
-  animation: pulse-dot 2.5s ease-in-out infinite;
+  animation: ring-pulse 2.6s ease-in-out infinite;
+}
+
+.animate-greeting-float {
+  animation: greeting-float 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-name-float {
+  animation: name-float 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bio-aurora {
+  animation: bio-aurora 6s ease-in-out infinite;
 }
 
 .animate-skill-float {
-  animation: skill-float 6.5s ease-in-out infinite;
+  animation: skill-float 4.8s ease-in-out infinite;
   will-change: transform;
+}
+
+.animate-skill-orbit {
+  animation: skill-orbit 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-skill-bob {
+  animation: skill-bob 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cert-breeze-a {
+  animation: cert-breeze-a 4.4s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.animate-cert-breeze-b {
+  animation: cert-breeze-b 4.9s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.animate-cert-breeze-c {
+  animation: cert-breeze-c 5.2s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.animate-cert-empty-award {
+  animation: cert-empty-award 3.8s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.badge-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, white 55%, transparent),
+    transparent
+  );
+  animation: badge-sheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.animate-aura-breathe {
+  animation: aura-breathe 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--foreground) 0%,
+    var(--foreground) 38%,
+    var(--primary) 50%,
+    var(--foreground) 62%,
+    var(--foreground) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 6.5s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -234,8 +637,32 @@
 
   .animate-float,
   .animate-float-delayed,
+  .animate-mote,
+  .border-glow-frame,
   .animate-pulse-dot,
-  .animate-skill-float {
+  .animate-greeting-float,
+  .animate-name-float,
+  .animate-bio-aurora,
+  .animate-skill-float,
+  .animate-skill-orbit,
+  .animate-skill-bob,
+  .animate-cert-breeze-a,
+  .animate-cert-breeze-b,
+  .animate-cert-breeze-c,
+  .animate-cert-empty-award,
+  .animate-aura-breathe,
+  .gold-glow-frame,
+  .animate-eq-bar,
+  .animate-twinkle,
+  .animate-card-levitate,
+  .animate-radar-ping,
+  .badge-sheen::after,
+  .animate-shimmer-text {
     animation: none;
+  }
+
+  .animate-shimmer-text {
+    color: var(--foreground);
+    background-image: none;
   }
 }

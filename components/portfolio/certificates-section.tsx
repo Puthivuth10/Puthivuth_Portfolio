@@ -72,6 +72,8 @@ function getCertificates(): CertificateItem[] {
     })
 }
 
+const BREEZE_CLASSES = ['animate-cert-breeze-a', 'animate-cert-breeze-b', 'animate-cert-breeze-c'] as const
+
 export function CertificatesSection() {
   const certificates = getCertificates()
 
@@ -83,8 +85,8 @@ export function CertificatesSection() {
 
       {certificates.length === 0 ? (
         <Reveal delay={80}>
-          <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/60 px-6 py-14 text-center">
-            <div className="flex size-12 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+          <div className="animate-bio-aurora mt-8 flex flex-col items-center justify-center rounded-3xl border border-dashed border-border/80 bg-card/70 px-6 py-14 text-center backdrop-blur-md">
+            <div className="animate-cert-empty-award flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-sm">
               <Award className="size-6" />
             </div>
             <p className="mt-4 text-sm font-medium text-foreground">
@@ -96,7 +98,18 @@ export function CertificatesSection() {
           </div>
         </Reveal>
       ) : (
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 px-4 py-10 sm:gap-2 sm:px-8 sm:py-12">
+        <Reveal delay={60}>
+          <div className="glass-rim mt-8 overflow-hidden rounded-3xl border border-border/80 bg-card/70 backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-border/60 bg-background/35 px-5 py-3 sm:px-6">
+              <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
+                <span className="size-1.5 rounded-full bg-primary/80" aria-hidden />
+                Pinboard
+              </span>
+              <span className="font-mono text-[11px] text-muted-foreground/80">
+                {certificates.length} {certificates.length === 1 ? 'certificate' : 'certificates'}
+              </span>
+            </div>
+            <div className="pinboard-surface flex flex-wrap items-center justify-center gap-4 px-4 py-10 sm:gap-2 sm:px-8 sm:py-14">
           {certificates.map((cert, index) => {
             const cardStyle = {
               '--cert-rot': `${cert.rotation}deg`,
@@ -104,30 +117,49 @@ export function CertificatesSection() {
               '--cert-y': `${cert.offsetY}px`,
             } as CSSProperties
 
+            const floatStyle = {
+              animationDuration: `${3.6 + (index % 4) * 0.45}s`,
+              animationDelay: `${-index * 0.95}s`,
+            } as CSSProperties
+
+            const breezeClass = BREEZE_CLASSES[index % BREEZE_CLASSES.length]
+
             return (
               <Reveal
                 key={cert.filename}
                 delay={Math.min(index * 60, 480)}
                 direction="scale"
-                className="relative -mx-1 -my-1 [z-index:var(--cert-z)] hover:z-40 focus-within:z-40 sm:-mx-3 sm:-my-2"
+                className="group/cert relative -mx-1 -my-1 [z-index:var(--cert-z)] hover:z-40 focus-within:z-40 sm:-mx-3 sm:-my-2"
                 style={{ '--cert-z': cert.zIndex } as CSSProperties}
               >
                 <div
-                  style={cardStyle}
-                  className={`${cert.widthClass} rounded-xl border border-border bg-card p-1.5 shadow-md shadow-foreground/10 transition-all duration-300 ease-out [transform:translate(var(--cert-x),var(--cert-y))_rotate(var(--cert-rot))] hover:shadow-2xl hover:shadow-foreground/20 hover:[transform:translate(0px,0px)_rotate(0deg)_scale(1.08)] focus-within:shadow-2xl focus-within:[transform:translate(0px,0px)_rotate(0deg)_scale(1.08)] sm:p-2`}
+                  style={floatStyle}
+                  className={`${breezeClass} group-hover/cert:[animation-play-state:paused] group-focus-within/cert:[animation-play-state:paused]`}
                 >
-                  <div className="overflow-hidden rounded-lg bg-secondary">
-                    <LightboxImage
-                      src={cert.src}
-                      alt={cert.alt}
-                      className="h-auto w-full object-contain"
+                  <div
+                    style={cardStyle}
+                    className={`${cert.widthClass} relative rounded-xl border border-border/80 bg-card/95 p-2 pb-4 shadow-lg shadow-foreground/12 backdrop-blur-sm transition-all duration-300 ease-out [transform:translate(var(--cert-x),var(--cert-y))_rotate(var(--cert-rot))] group-hover/cert:border-primary/40 group-hover/cert:shadow-2xl group-hover/cert:shadow-primary/20 group-hover/cert:[transform:translate(0px,0px)_rotate(0deg)_scale(1.08)] group-focus-within/cert:shadow-2xl group-focus-within/cert:[transform:translate(0px,0px)_rotate(0deg)_scale(1.08)] sm:p-2.5 sm:pb-5`}
+                  >
+                    {/* Cozy masking-tape strip */}
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-4 w-12 -translate-x-1/2 -rotate-2 rounded-[2px] border border-primary/15 bg-accent/80 shadow-sm backdrop-blur-sm"
                     />
+                    <div className="overflow-hidden rounded-lg bg-secondary">
+                      <LightboxImage
+                        src={cert.src}
+                        alt={cert.alt}
+                        className="h-auto w-full object-contain"
+                      />
+                    </div>
                   </div>
                 </div>
               </Reveal>
             )
           })}
-        </div>
+            </div>
+          </div>
+        </Reveal>
       )}
     </section>
   )
