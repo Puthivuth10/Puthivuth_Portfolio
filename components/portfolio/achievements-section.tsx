@@ -40,7 +40,7 @@ const achievements: Achievement[] = [
     badgeClass:
       'border-amber-500/45 bg-amber-500/18 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/18 dark:text-amber-200',
     iconWrapClass: 'bg-amber-500/15 text-amber-600 dark:bg-amber-400/18 dark:text-amber-300',
-    glowClass: 'bg-amber-400/30',
+    glowClass: 'radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, transparent 68%)',
     champion: true,
     sheen: true,
   },
@@ -56,7 +56,7 @@ const achievements: Achievement[] = [
     badgeClass:
       'border-amber-500/45 bg-amber-500/18 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/18 dark:text-amber-200',
     iconWrapClass: 'bg-amber-500/15 text-amber-600 dark:bg-amber-400/18 dark:text-amber-300',
-    glowClass: 'bg-amber-400/30',
+    glowClass: 'radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, transparent 68%)',
     champion: true,
     sheen: true,
   },
@@ -72,7 +72,7 @@ const achievements: Achievement[] = [
     badgeClass:
       'border-slate-400/45 bg-slate-400/18 text-slate-700 dark:border-slate-300/35 dark:bg-slate-300/15 dark:text-slate-200',
     iconWrapClass: 'bg-slate-400/20 text-slate-600 dark:bg-slate-300/18 dark:text-slate-200',
-    glowClass: 'bg-slate-400/28',
+    glowClass: 'radial-gradient(circle, rgba(148, 163, 184, 0.26) 0%, transparent 68%)',
     sheen: true,
   },
   {
@@ -86,7 +86,7 @@ const achievements: Achievement[] = [
     icon: Award,
     badgeClass: 'border-primary/35 bg-primary/14 text-accent-foreground',
     iconWrapClass: 'bg-accent text-accent-foreground',
-    glowClass: 'bg-primary/24',
+    glowClass: 'radial-gradient(circle, color-mix(in oklch, var(--primary) 24%, transparent) 0%, transparent 68%)',
   },
   {
     title: 'Voluntary Work',
@@ -98,7 +98,7 @@ const achievements: Achievement[] = [
     icon: HeartHandshake,
     badgeClass: 'border-chart-2/35 bg-chart-2/14 text-foreground',
     iconWrapClass: 'bg-chart-2/18 text-chart-2',
-    glowClass: 'bg-chart-2/25',
+    glowClass: 'radial-gradient(circle, color-mix(in oklch, var(--chart-2) 25%, transparent) 0%, transparent 68%)',
   },
 ]
 
@@ -172,7 +172,7 @@ export function AchievementsSection() {
           {highlights.map((h, i) => (
             <div
               key={h.label}
-              className="glass-rim inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/80 px-3.5 py-1.5 text-xs backdrop-blur-md"
+              className="glass-rim inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/90 px-3.5 py-1.5 text-xs"
             >
               <span className="relative flex size-2 items-center justify-center" aria-hidden>
                 <span
@@ -207,7 +207,7 @@ export function AchievementsSection() {
                   <SpotlightCard
                     tiltStrength={5}
                     spotlightRadius={280}
-                    className={`relative flex h-full flex-col bg-card/90 backdrop-blur-xl ${
+                    className={`relative flex h-full flex-col bg-card/95 ${
                       item.champion
                         ? ''
                         : 'glass-rim rounded-3xl border border-border/80 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/15'
@@ -215,8 +215,11 @@ export function AchievementsSection() {
                   >
                     <div
                       aria-hidden
-                      className={`animate-aura-breathe pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full blur-3xl ${item.glowClass}`}
-                      style={{ animationDelay: `${-index * 1.1}s` }}
+                      className="animate-aura-breathe pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full"
+                      style={{
+                        background: item.glowClass,
+                        animationDelay: `${-index * 1.1}s`,
+                      }}
                     />
 
                     {/* Twinkling sparkles for 1st place winners */}
@@ -238,7 +241,7 @@ export function AchievementsSection() {
                     {/* Preview frame */}
                     <div className="relative aspect-[16/10] overflow-hidden border-b border-border/70 bg-secondary/70 p-2.5">
                       <span
-                        className={`pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold shadow-sm backdrop-blur-md ${item.sheen ? 'badge-sheen' : ''} ${item.badgeClass}`}
+                        className={`pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold shadow-sm ${item.sheen ? 'badge-sheen' : ''} ${item.badgeClass}`}
                       >
                         <Icon className="size-3" />
                         {item.badge}
@@ -338,17 +341,20 @@ export function AchievementsSection() {
                     <SpotlightCard
                       tiltStrength={3.5}
                       spotlightRadius={300}
-                      className="glass-rim relative flex h-full flex-col rounded-3xl border border-border/80 bg-card/85 backdrop-blur-md hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/15 sm:flex-row"
+                      className="glass-rim relative flex h-full flex-col rounded-3xl border border-border/80 bg-card/95 hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/15 sm:flex-row"
                     >
                       <div
                         aria-hidden
-                        className={`animate-aura-breathe pointer-events-none absolute -bottom-12 -right-12 h-36 w-36 rounded-full blur-3xl ${item.glowClass}`}
-                        style={{ animationDelay: `${-index * 1.8}s` }}
+                        className="animate-aura-breathe pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full"
+                        style={{
+                          background: item.glowClass,
+                          animationDelay: `${-index * 1.8}s`,
+                        }}
                       />
 
                       <div className="relative aspect-[16/10] shrink-0 overflow-hidden border-b border-border/70 bg-secondary/70 p-2.5 sm:aspect-auto sm:w-48 sm:border-b-0 sm:border-r">
                         <span
-                          className={`badge-sheen pointer-events-none absolute left-2.5 top-2.5 z-20 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold backdrop-blur-md ${item.badgeClass}`}
+                          className={`badge-sheen pointer-events-none absolute left-2.5 top-2.5 z-20 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${item.badgeClass}`}
                         >
                           <Icon className="size-3" />
                           {item.badge}

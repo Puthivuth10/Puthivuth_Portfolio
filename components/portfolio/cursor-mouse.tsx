@@ -28,6 +28,19 @@ const PRINT_SPACING = 22
 const MAX_PRINTS = 90
 const IDLE_BEFORE_EAT_MS = 220
 const CRUMB_COLORS = ['#FFD85A', '#F4B429', '#FFE57A', '#E5A31E']
+const PAW_TOES = [
+  { tx: -2.4, ty: -0.7, r: 0.9 },
+  { tx: -0.85, ty: -2.1, r: 0.95 },
+  { tx: 0.85, ty: -2.1, r: 0.95 },
+  { tx: 2.4, ty: -0.7, r: 0.9 },
+] as const
+
+function resolvePrintRgb(darkQuery: MediaQueryList): string {
+  const isDark =
+    document.documentElement.classList.contains('dark') ||
+    (!document.documentElement.classList.contains('light') && darkQuery.matches)
+  return isDark ? '245, 224, 195' : '68, 52, 42'
+}
 
 export function CursorMouse() {
   const mouseRef = useRef<HTMLDivElement | null>(null)
@@ -51,20 +64,39 @@ export function CursorMouse() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    let printRgb = resolvePrintRgb(darkQuery)
+    const updateThemeColor = () => {
+      printRgb = resolvePrintRgb(darkQuery)
+    }
+
+    const themeObserver = new MutationObserver(updateThemeColor)
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    })
+    darkQuery.addEventListener('change', updateThemeColor)
+
+    let vw = window.innerWidth
+    let vh = window.innerHeight
+
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = window.innerWidth * dpr
-      canvas.height = window.innerHeight * dpr
-      canvas.style.width = `${window.innerWidth}px`
-      canvas.style.height = `${window.innerHeight}px`
+      vw = window.innerWidth
+      vh = window.innerHeight
+      // Cap DPR at 1.5 for crisp tiny prints/crumbs with much lower fill-rate cost
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      canvas.width = Math.round(vw * dpr)
+      canvas.height = Math.round(vh * dpr)
+      canvas.style.width = `${vw}px`
+      canvas.style.height = `${vh}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
 
-    let targetX = window.innerWidth * 0.5
-    let targetY = window.innerHeight * 0.35
+    let targetX = vw * 0.5
+    let targetY = vh * 0.35
     let x = targetX
     let y = targetY
     let angle = 0
@@ -73,41 +105,29 @@ export function CursorMouse() {
     let side: -1 | 1 = 1
     let visible = false
     let rafId = 0
+    let running = false
     let tailPhase = 0
     let lastMoveTime = performance.now()
     let lastNibbleTime = 0
     let eatPhase = 0
     let lastFrameTime = performance.now()
+    let canvasDirty = false
+    let wasEating = false
     const prints: PawPrint[] = []
     const crumbs: Crumb[] = []
 
-    const getPrintColor = () => {
-      const isDark =
-        document.documentElement.classList.contains('dark') ||
-        (!document.documentElement.classList.contains('light') &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches)
-      return isDark ? '245, 224, 195' : '68, 52, 42'
-    }
-
-    const drawPaw = (p: PawPrint, alpha: number, rgb: string) => {
+    const drawPaw = (p: PawPrint, alpha: number) => {
       ctx.save()
       ctx.translate(p.x, p.y)
       ctx.rotate(p.angle + Math.PI / 2)
-      ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`
+      ctx.fillStyle = `rgba(${printRgb}, ${alpha.toFixed(3)})`
 
-      // Heel pad
       ctx.beginPath()
       ctx.ellipse(0, 2.2, 2.2, 1.8, 0, 0, Math.PI * 2)
       ctx.fill()
 
-      // 4 tiny toes
-      const toes = [
-        { tx: -2.4, ty: -0.7, r: 0.9 },
-        { tx: -0.85, ty: -2.1, r: 0.95 },
-        { tx: 0.85, ty: -2.1, r: 0.95 },
-        { tx: 2.4, ty: -0.7, r: 0.9 },
-      ]
-      for (const toe of toes) {
+      for (let i = 0; i < PAW_TOES.length; i++) {
+        const toe = PAW_TOES[i]
         ctx.beginPath()
         ctx.arc(toe.tx, toe.ty, toe.r, 0, Math.PI * 2)
         ctx.fill()
@@ -139,6 +159,19 @@ export function CursorMouse() {
       }
     }
 
+    const startLoop = () => {
+      if (running || document.hidden) return
+      running = true
+      lastFrameTime = performance.now()
+      rafId = requestAnimationFrame(loop)
+    }
+
+    const stopLoop = () => {
+      if (!running) return
+      running = false
+      cancelAnimationFrame(rafId)
+    }
+
     const onMove = (e: PointerEvent) => {
       targetX = e.clientX
       targetY = e.clientY
@@ -151,6 +184,7 @@ export function CursorMouse() {
         lastPrintY = y
         mouseEl.style.opacity = '1'
       }
+      startLoop()
     }
 
     const onLeave = () => {
@@ -158,11 +192,19 @@ export function CursorMouse() {
       mouseEl.style.opacity = '0'
     }
 
+    const onVisibility = () => {
+      if (document.hidden) {
+        stopLoop()
+      } else if (visible || prints.length > 0 || crumbs.length > 0) {
+        startLoop()
+      }
+    }
+
     const loop = (now: number) => {
+      if (!running) return
       const dt = Math.min((now - lastFrameTime) / 1000, 0.05)
       lastFrameTime = now
 
-      // Target slightly below-right of hotspot so mouse sniffs the cheese wedge face
       const dx = targetX - x
       const dy = targetY - y
       const dist = Math.hypot(dx, dy)
@@ -171,72 +213,72 @@ export function CursorMouse() {
       const nearCheese = dist <= 34
       const isEating = visible && idleMs > IDLE_BEFORE_EAT_MS && nearCheese
 
-      // While eating, lean closer to nibble on the cheese!
       const stopRadius = isEating ? 15 : 22
       let speed = 0
-      if (dist > stopRadius) {
-        const pull = Math.min(0.12, (dist - stopRadius) * 0.0085 + 0.045)
-        const moveX = dx * pull
-        const moveY = dy * pull
-        x += moveX
-        y += moveY
-        speed = Math.hypot(moveX, moveY)
-
-        const desired = Math.atan2(dy, dx)
-        let diff = desired - angle
-        while (diff > Math.PI) diff -= Math.PI * 2
-        while (diff < -Math.PI) diff += Math.PI * 2
-        angle += diff * 0.22
-      } else if (isEating && dist > 6) {
-        // Face straight toward the cheese wedge
-        const desired = Math.atan2(dy, dx)
-        let diff = desired - angle
-        while (diff > Math.PI) diff -= Math.PI * 2
-        while (diff < -Math.PI) diff += Math.PI * 2
-        angle += diff * 0.25
-      }
-
-      // Dynamic tail wiggle (happy fast wag when munching!)
-      tailPhase += isEating ? 0.34 : 0.12 + Math.min(speed * 0.045, 0.35)
-      const tailAmp = isEating ? 7.5 : 3 + Math.min(speed * 0.9, 6)
-      const sway = Math.sin(tailPhase) * tailAmp
-      const sway2 = Math.cos(tailPhase * 0.9) * (tailAmp * 0.8)
-      tailEl.setAttribute(
-        'd',
-        `M -12 0 Q ${(-20).toFixed(1)} ${sway.toFixed(1)}, ${(-28).toFixed(1)} ${(-sway2 * 0.7).toFixed(1)} T ${(-38).toFixed(1)} ${(sway * 0.8).toFixed(1)}`,
-      )
-
-      // Eating munch animation + flying golden cheese crumbs
-      if (isEating) {
-        eatPhase += dt * 16
-        const nibble = Math.max(0, Math.sin(eatPhase))
-        const lunge = nibble * 3.8
-        const stretchX = 1 + nibble * 0.07
-        const squashY = 1 - nibble * 0.06
-        const headShake = Math.sin(eatPhase * 2) * 3.2
-
-        bodyEl.setAttribute(
-          'transform',
-          `translate(${(lunge * 0.45).toFixed(2)}, 0) scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)})`,
-        )
-        headEl.setAttribute(
-          'transform',
-          `translate(${(lunge * 0.95).toFixed(2)}, 0) rotate(${headShake.toFixed(2)} 9 0)`,
-        )
-
-        if (now - lastNibbleTime > 240 && nibble > 0.82) {
-          lastNibbleTime = now
-          const noseX = x + Math.cos(angle) * 18
-          const noseY = y + Math.sin(angle) * 18
-          spawnCrumbs(noseX, noseY, now)
-        }
-      } else {
-        bodyEl.setAttribute('transform', 'translate(0, 0) scale(1, 1)')
-        headEl.setAttribute('transform', 'translate(0, 0) rotate(0 9 0)')
-      }
-
-      // Stamp alternating left/right paw prints wherever the mouse scurries
       if (visible) {
+        if (dist > stopRadius) {
+          const pull = Math.min(0.12, (dist - stopRadius) * 0.0085 + 0.045)
+          const moveX = dx * pull
+          const moveY = dy * pull
+          x += moveX
+          y += moveY
+          speed = Math.hypot(moveX, moveY)
+
+          const desired = Math.atan2(dy, dx)
+          let diff = desired - angle
+          while (diff > Math.PI) diff -= Math.PI * 2
+          while (diff < -Math.PI) diff += Math.PI * 2
+          angle += diff * 0.22
+        } else if (isEating && dist > 6) {
+          const desired = Math.atan2(dy, dx)
+          let diff = desired - angle
+          while (diff > Math.PI) diff -= Math.PI * 2
+          while (diff < -Math.PI) diff += Math.PI * 2
+          angle += diff * 0.25
+        }
+
+        // Dynamic tail wiggle (happy fast wag when munching!)
+        tailPhase += isEating ? 0.34 : 0.12 + Math.min(speed * 0.045, 0.35)
+        const tailAmp = isEating ? 7.5 : 3 + Math.min(speed * 0.9, 6)
+        const sway = Math.sin(tailPhase) * tailAmp
+        const sway2 = Math.cos(tailPhase * 0.9) * (tailAmp * 0.8)
+        tailEl.setAttribute(
+          'd',
+          `M -12 0 Q -20 ${sway.toFixed(1)}, -28 ${(-sway2 * 0.7).toFixed(1)} T -38 ${(sway * 0.8).toFixed(1)}`,
+        )
+
+        // Eating munch animation + flying golden cheese crumbs
+        if (isEating) {
+          wasEating = true
+          eatPhase += dt * 16
+          const nibble = Math.max(0, Math.sin(eatPhase))
+          const lunge = nibble * 3.8
+          const stretchX = 1 + nibble * 0.07
+          const squashY = 1 - nibble * 0.06
+          const headShake = Math.sin(eatPhase * 2) * 3.2
+
+          bodyEl.setAttribute(
+            'transform',
+            `translate(${(lunge * 0.45).toFixed(2)}, 0) scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)})`,
+          )
+          headEl.setAttribute(
+            'transform',
+            `translate(${(lunge * 0.95).toFixed(2)}, 0) rotate(${headShake.toFixed(2)} 9 0)`,
+          )
+
+          if (now - lastNibbleTime > 240 && nibble > 0.82) {
+            lastNibbleTime = now
+            const noseX = x + Math.cos(angle) * 18
+            const noseY = y + Math.sin(angle) * 18
+            spawnCrumbs(noseX, noseY, now)
+          }
+        } else if (wasEating) {
+          wasEating = false
+          bodyEl.setAttribute('transform', 'translate(0, 0) scale(1, 1)')
+          headEl.setAttribute('transform', 'translate(0, 0) rotate(0 9 0)')
+        }
+
+        // Stamp alternating left/right paw prints wherever the mouse scurries
         const printDist = Math.hypot(x - lastPrintX, y - lastPrintY)
         if (printDist >= PRINT_SPACING) {
           const perpAngle = angle + (Math.PI / 2) * side
@@ -253,79 +295,88 @@ export function CursorMouse() {
           lastPrintY = y
           side = side === 1 ? -1 : 1
         }
+
+        const bob = speed > 0.4 ? Math.sin(tailPhase * 1.4) * 1.5 : 0
+        mouseEl.style.transform = `translate3d(${x.toFixed(1)}px, ${(y + bob).toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angle.toFixed(3)}rad)`
       }
 
-      // Draw & fade footprints + flying cheese crumbs
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
-      const rgb = getPrintColor()
-      for (let i = prints.length - 1; i >= 0; i--) {
-        const p = prints[i]
-        const age = now - p.born
-        if (age >= PRINT_LIFE_MS) {
-          prints.splice(i, 1)
-          continue
+      // Only clear/repaint canvas when there are active footprints/crumbs or once when emptying
+      if (prints.length > 0 || crumbs.length > 0) {
+        canvasDirty = true
+        ctx.clearRect(0, 0, vw, vh)
+
+        for (let i = prints.length - 1; i >= 0; i--) {
+          const p = prints[i]
+          const age = now - p.born
+          if (age >= PRINT_LIFE_MS) {
+            prints.splice(i, 1)
+            continue
+          }
+          const progress = age / PRINT_LIFE_MS
+          drawPaw(p, (1 - progress * progress) * 0.38)
         }
-        const progress = age / PRINT_LIFE_MS
-        const alpha = (1 - progress * progress) * 0.38
-        drawPaw(p, alpha, rgb)
-      }
 
-      for (let i = crumbs.length - 1; i >= 0; i--) {
-        const c = crumbs[i]
-        const age = now - c.born
-        if (age >= c.life) {
-          crumbs.splice(i, 1)
-          continue
+        for (let i = crumbs.length - 1; i >= 0; i--) {
+          const c = crumbs[i]
+          const age = now - c.born
+          if (age >= c.life) {
+            crumbs.splice(i, 1)
+            continue
+          }
+          c.vy += 170 * dt
+          c.x += c.vx * dt
+          c.y += c.vy * dt
+          c.rot += c.vrot * dt
+
+          ctx.save()
+          ctx.translate(c.x, c.y)
+          ctx.rotate(c.rot)
+          ctx.globalAlpha = Math.max(0, 1 - age / c.life)
+          ctx.fillStyle = c.color
+          ctx.strokeStyle = 'rgba(107, 63, 10, 0.45)'
+          ctx.lineWidth = 0.6
+          ctx.beginPath()
+          ctx.roundRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.85, 0.7)
+          ctx.fill()
+          ctx.stroke()
+          ctx.restore()
         }
-        c.vy += 170 * dt
-        c.x += c.vx * dt
-        c.y += c.vy * dt
-        c.rot += c.vrot * dt
-        const alpha = 1 - age / c.life
-
-        ctx.save()
-        ctx.translate(c.x, c.y)
-        ctx.rotate(c.rot)
-        ctx.globalAlpha = Math.max(0, alpha)
-        ctx.fillStyle = c.color
-        ctx.strokeStyle = 'rgba(107, 63, 10, 0.45)'
-        ctx.lineWidth = 0.6
-        ctx.beginPath()
-        ctx.roundRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.85, 0.7)
-        ctx.fill()
-        ctx.stroke()
-        ctx.restore()
+      } else if (canvasDirty) {
+        canvasDirty = false
+        ctx.clearRect(0, 0, vw, vh)
       }
 
-      // Position & rotate mouse SVG
-      const bob = speed > 0.4 ? Math.sin(tailPhase * 1.4) * 1.5 : 0
-      mouseEl.style.transform = `translate3d(${x.toFixed(1)}px, ${(y + bob).toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angle.toFixed(3)}rad)`
-
-      rafId = requestAnimationFrame(loop)
+      // Keep running while mouse is visible or particles are fading; sleep completely otherwise
+      if (visible || prints.length > 0 || crumbs.length > 0) {
+        rafId = requestAnimationFrame(loop)
+      } else {
+        running = false
+      }
     }
 
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', onLeave)
-    rafId = requestAnimationFrame(loop)
+    document.addEventListener('visibilitychange', onVisibility)
 
     return () => {
-      cancelAnimationFrame(rafId)
+      stopLoop()
+      themeObserver.disconnect()
+      darkQuery.removeEventListener('change', updateThemeColor)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
 
   return (
     <>
-      {/* Footprint trail + flying cheese crumbs canvas */}
       <canvas
         ref={canvasRef}
         aria-hidden
         className="pointer-events-none fixed inset-0 z-0"
       />
 
-      {/* Cute top-down scurrying & cheese-munching mouse */}
       <div
         ref={mouseRef}
         aria-hidden
@@ -339,7 +390,6 @@ export function CursorMouse() {
           xmlns="http://www.w3.org/2000/svg"
           className="drop-shadow-[0_4px_8px_rgba(0,0,0,0.18)]"
         >
-          {/* Animated pink curvy tail */}
           <path
             ref={tailRef}
             d="M -12 0 Q -20 4, -28 -2 T -38 3"
@@ -349,7 +399,6 @@ export function CursorMouse() {
             fill="none"
           />
 
-          {/* Body group (squash & stretch while munching) */}
           <g ref={bodyRef}>
             <ellipse
               cx="-1.5"
@@ -358,7 +407,6 @@ export function CursorMouse() {
               ry="7.8"
               className="fill-[#9C8D82] dark:fill-[#CFC3B8]"
             />
-
             <ellipse
               cx="-3"
               cy="-1.8"
@@ -368,7 +416,6 @@ export function CursorMouse() {
             />
           </g>
 
-          {/* Head group (lunges & nibbles while eating) */}
           <g ref={headRef}>
             <ellipse
               cx="9.5"
@@ -378,15 +425,12 @@ export function CursorMouse() {
               className="fill-[#9C8D82] dark:fill-[#CFC3B8]"
             />
 
-            {/* Left ear */}
             <circle cx="6.2" cy="-6.2" r="4.1" className="fill-[#9C8D82] dark:fill-[#CFC3B8]" />
             <circle cx="6.2" cy="-6.2" r="2.3" fill="#E9A6B2" />
 
-            {/* Right ear */}
             <circle cx="6.2" cy="6.2" r="4.1" className="fill-[#9C8D82] dark:fill-[#CFC3B8]" />
             <circle cx="6.2" cy="6.2" r="2.3" fill="#E9A6B2" />
 
-            {/* Whiskers */}
             <g
               stroke="currentColor"
               strokeWidth="0.9"
@@ -395,30 +439,16 @@ export function CursorMouse() {
             >
               <line x1="13" y1="-2.5" x2="18.5" y2="-6.2" />
               <line x1="13.8" y1="-1.2" x2="19.5" y2="-2.2" />
-              <line x1="13" y1="2.5" x2="18.5" y2="6.2" />
               <line x1="13.8" y1="1.2" x2="19.5" y2="2.2" />
+              <line x1="13" y1="2.5" x2="18.5" y2="6.2" />
             </g>
 
-            {/* Tiny eyes */}
             <circle cx="10.8" cy="-2.2" r="1.05" className="fill-[#2A221E]" />
             <circle cx="10.8" cy="2.2" r="1.05" className="fill-[#2A221E]" />
             <circle cx="11.15" cy="-2.55" r="0.32" fill="#FFFFFF" />
             <circle cx="11.15" cy="1.85" r="0.32" fill="#FFFFFF" />
 
-            {/* Cute pink nose */}
             <circle cx="15.8" cy="0" r="1.55" fill="#E4889A" />
-
-            {/* Tiny festive Santa hat perched on the mouse! */}
-            <path d="M 3.5 -3.6 L 9.5 -2.2 L 1.2 1.8 Z" fill="#DC2626" />
-            <ellipse
-              cx="6.4"
-              cy="-2.9"
-              rx="3.7"
-              ry="1.35"
-              transform="rotate(14 6.4 -2.9)"
-              fill="#FFFFFF"
-            />
-            <circle cx="0.6" cy="2.1" r="1.5" fill="#FFFFFF" />
           </g>
         </svg>
       </div>

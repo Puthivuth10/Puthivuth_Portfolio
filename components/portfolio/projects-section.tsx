@@ -42,7 +42,7 @@ const projects: Project[] = [
       'Image Search',
       'Mobile App',
     ],
-    glowClass: 'bg-primary/25',
+    glowClass: 'radial-gradient(circle, color-mix(in oklch, var(--primary) 26%, transparent) 0%, transparent 68%)',
     barClass: 'bg-primary',
     pillClass: 'border-primary/30 bg-primary/12 text-accent-foreground',
     featured: true,
@@ -56,7 +56,7 @@ const projects: Project[] = [
     description:
       'Focuses on transforming speech into text so users can transcribe needed information from any voice and use it immediately, without writing it out one word at a time.',
     features: ['Speech-to-text', 'Khmer language support'],
-    glowClass: 'bg-chart-2/28',
+    glowClass: 'radial-gradient(circle, color-mix(in oklch, var(--chart-2) 28%, transparent) 0%, transparent 68%)',
     barClass: 'bg-chart-2',
     pillClass: 'border-chart-2/35 bg-chart-2/12 text-foreground',
     visualType: 'wave',
@@ -69,7 +69,7 @@ const projects: Project[] = [
     description:
       'Monitors a baby inside the cradle. Its AI detects whether the baby is sleeping or crying and when the baby cries, the system swings the cradle and plays music.',
     features: ['AI sleep/cry detection', 'Automatic cradle swing', 'Music playback'],
-    glowClass: 'bg-chart-3/28',
+    glowClass: 'radial-gradient(circle, color-mix(in oklch, var(--chart-3) 28%, transparent) 0%, transparent 68%)',
     barClass: 'bg-chart-3',
     pillClass: 'border-chart-3/35 bg-chart-3/12 text-foreground',
     visualType: 'radar',
@@ -82,7 +82,7 @@ const projects: Project[] = [
     description:
       'Helps customers book rooms with ease and no time conflicts, letting them book from home and select the right date and time.',
     features: ['Book from home', 'Date & time selection', 'Conflict-free scheduling'],
-    glowClass: 'bg-chart-5/25',
+    glowClass: 'radial-gradient(circle, color-mix(in oklch, var(--chart-5) 26%, transparent) 0%, transparent 68%)',
     barClass: 'bg-chart-5',
     pillClass: 'border-chart-5/35 bg-chart-5/12 text-foreground',
     visualType: 'pulse',
@@ -204,24 +204,29 @@ export function ProjectsSection() {
                   <SpotlightCard
                     tiltStrength={2.2}
                     spotlightRadius={400}
-                    className="relative grid bg-card/90 backdrop-blur-xl md:grid-cols-12"
+                    className="relative grid bg-card/95 md:grid-cols-12"
                   >
                     <div
                       aria-hidden
-                      className={`animate-aura-breathe pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full blur-3xl ${featured.glowClass}`}
+                      className="animate-aura-breathe pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full"
+                      style={{ background: featured.glowClass }}
                     />
                     <div
                       aria-hidden
-                      className="animate-aura-breathe pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-chart-2/18 blur-3xl [animation-delay:-2.2s]"
+                      className="animate-aura-breathe pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full [animation-delay:-2.2s]"
+                      style={{
+                        background:
+                          'radial-gradient(circle, color-mix(in oklch, var(--chart-2) 20%, transparent) 0%, transparent 68%)',
+                      }}
                     />
 
                     {/* Image showcase */}
                     <div className="relative aspect-[16/10] overflow-hidden border-b border-border/70 bg-secondary md:col-span-7 md:aspect-auto md:min-h-[320px] md:border-b-0 md:border-r">
                       <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 flex items-center gap-2">
-                        <span className="rounded-full border border-white/25 bg-black/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-md">
+                        <span className="rounded-full border border-white/25 bg-black/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white">
                           01
                         </span>
-                        <span className="badge-sheen inline-flex items-center gap-1 rounded-full border border-white/25 bg-primary/90 px-2.5 py-0.5 text-[11px] font-medium text-primary-foreground shadow-sm backdrop-blur-md">
+                        <span className="badge-sheen inline-flex items-center gap-1 rounded-full border border-white/25 bg-primary/95 px-2.5 py-0.5 text-[11px] font-medium text-primary-foreground shadow-sm">
                           <Sparkles className="size-3" />
                           Featured
                         </span>
@@ -317,18 +322,21 @@ export function ProjectsSection() {
                   <SpotlightCard
                     tiltStrength={5.5}
                     spotlightRadius={280}
-                    className="glass-rim relative flex h-full flex-col rounded-3xl border border-border/80 bg-card/85 backdrop-blur-md hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/18"
+                    className="glass-rim relative flex h-full flex-col rounded-3xl border border-border/80 bg-card/95 hover:border-primary/45 hover:shadow-2xl hover:shadow-primary/18"
                   >
                     <div
                       aria-hidden
-                      className={`animate-aura-breathe pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full blur-3xl ${project.glowClass}`}
-                      style={{ animationDelay: `${-index * 1.3}s` }}
+                      className="animate-aura-breathe pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full"
+                      style={{
+                        background: project.glowClass,
+                        animationDelay: `${-index * 1.3}s`,
+                      }}
                     />
 
                     <div className="relative aspect-[16/10] overflow-hidden border-b border-border/70 bg-secondary">
                       <span
                         aria-hidden
-                        className="pointer-events-none absolute left-3 top-3 z-20 rounded-full border border-white/25 bg-black/55 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-md"
+                        className="pointer-events-none absolute left-3 top-3 z-20 rounded-full border border-white/25 bg-black/60 px-2.5 py-0.5 font-mono text-[11px] font-medium text-white"
                       >
                         {num}
                       </span>

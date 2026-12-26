@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 type SpotlightCardProps = {
@@ -17,27 +17,57 @@ export function SpotlightCard({
   spotlightRadius = 280,
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement | null>(null)
+  const rectRef = useRef<DOMRect | null>(null)
+  const rafRef = useRef(0)
+  const pendingRef = useRef<{ x: number; y: number } | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }
+  }, [])
+
+  const handleEnter = (e: PointerEvent<HTMLDivElement>) => {
+    const el = ref.current
+    if (!el || e.pointerType !== 'mouse') return
+    rectRef.current = el.getBoundingClientRect()
+  }
 
   const handleMove = (e: PointerEvent<HTMLDivElement>) => {
     const el = ref.current
     if (!el || e.pointerType !== 'mouse') return
 
-    const rect = el.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    const px = x / rect.width - 0.5
-    const py = y / rect.height - 0.5
+    const rect = rectRef.current ?? el.getBoundingClientRect()
+    rectRef.current = rect
+    pendingRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
 
-    el.style.setProperty('--spot-x', `${x}px`)
-    el.style.setProperty('--spot-y', `${y}px`)
-    el.style.setProperty('--spot-opacity', '1')
+    if (rafRef.current) return
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0
+      const pt = pendingRef.current
+      if (!pt || !ref.current) return
 
-    if (tiltStrength > 0) {
-      el.style.transform = `perspective(900px) rotateX(${(-py * tiltStrength * 2).toFixed(2)}deg) rotateY(${(px * tiltStrength * 2).toFixed(2)}deg) translateY(-2px)`
-    }
+      const node = ref.current
+      const px = pt.x / rect.width - 0.5
+      const py = pt.y / rect.height - 0.5
+
+      node.style.setProperty('--spot-x', `${pt.x.toFixed(1)}px`)
+      node.style.setProperty('--spot-y', `${pt.y.toFixed(1)}px`)
+      node.style.setProperty('--spot-opacity', '1')
+
+      if (tiltStrength > 0) {
+        node.style.transform = `perspective(900px) rotateX(${(-py * tiltStrength * 2).toFixed(2)}deg) rotateY(${(px * tiltStrength * 2).toFixed(2)}deg) translateY(-2px)`
+      }
+    })
   }
 
   const handleLeave = () => {
+    rectRef.current = null
+    pendingRef.current = null
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = 0
+    }
     const el = ref.current
     if (!el) return
     el.style.setProperty('--spot-opacity', '0')
@@ -47,10 +77,11 @@ export function SpotlightCard({
   return (
     <div
       ref={ref}
+      onPointerEnter={handleEnter}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       className={cn(
-        'spotlight-card relative overflow-hidden transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform',
+        'spotlight-card relative overflow-hidden transition-[transform,border-color,box-shadow] duration-300 ease-out',
         className,
       )}
       style={

@@ -3,7 +3,6 @@ import { Database, Cpu } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { SectionHeading } from './projects-section'
 import { Reveal } from './reveal'
-import { SnowCap } from './christmas-effects'
 
 type SkillSize = 'sm' | 'md' | 'lg'
 
@@ -296,9 +295,7 @@ export function SkillsSection() {
       </Reveal>
 
       <Reveal delay={60}>
-        <div className="relative mt-8">
-          <SnowCap className="absolute -top-2.5 left-4 right-4 z-20 w-[calc(100%-2rem)]" />
-          <div className="glass-rim overflow-hidden rounded-3xl border border-border/80 bg-card/80 backdrop-blur-md">
+        <div className="glass-rim mt-8 overflow-hidden rounded-3xl border border-border/80 bg-card/75 backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-border/60 bg-background/35 px-5 py-3 sm:px-6">
             <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground sm:text-xs">
               <span className="size-1.5 rounded-full bg-primary/80" aria-hidden />
@@ -345,7 +342,7 @@ export function SkillsSection() {
                 >
                   <div
                     style={cardStyle}
-                    className={`glass-rim flex items-center border border-border/80 bg-card/90 backdrop-blur-md transition-all duration-300 ease-out [transform:rotate(var(--srot))] group-hover:border-primary/45 group-hover:bg-card group-hover:shadow-xl group-hover:shadow-primary/20 group-hover:[transform:rotate(0deg)_scale(1.1)] ${styles.card}`}
+                    className={`glass-rim flex items-center border border-border/80 bg-card/95 transition-all duration-300 ease-out [transform:rotate(var(--srot))] group-hover:border-primary/45 group-hover:bg-card group-hover:shadow-xl group-hover:shadow-primary/20 group-hover:[transform:rotate(0deg)_scale(1.1)] ${styles.card}`}
                   >
                     <span
                       className={`flex shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-110 ${styles.iconWrap}`}
@@ -357,6 +354,8 @@ export function SkillsSection() {
                           alt={`${skill.name} logo`}
                           width={32}
                           height={32}
+                          loading="lazy"
+                          decoding="async"
                           className={`object-contain ${styles.img}`}
                         />
                       ) : Icon ? (
@@ -373,7 +372,6 @@ export function SkillsSection() {
           )
         })}
           </ul>
-          </div>
         </div>
       </Reveal>
     </section>

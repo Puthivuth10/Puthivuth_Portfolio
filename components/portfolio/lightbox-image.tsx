@@ -51,6 +51,8 @@ export function LightboxImage({
         <img
           src={src}
           alt={alt}
+          loading="lazy"
+          decoding="async"
           className={`max-h-full max-w-full object-contain ${className}`}
         />
 

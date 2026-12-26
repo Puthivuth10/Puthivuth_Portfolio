@@ -1,10 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
-import { ChristmasStringLights } from './christmas-effects'
 
 const links = [
   { label: 'About', href: '#about' },
@@ -19,23 +18,39 @@ const links = [
 export function SiteNav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [progress, setProgress] = useState(0)
   const [activeId, setActiveId] = useState('#about')
   const [mounted, setMounted] = useState(false)
+  const progressRef = useRef<HTMLSpanElement | null>(null)
 
   const { theme, setTheme } = useTheme()
 
   useEffect(() => {
     setMounted(true)
 
-    const onScroll = () => {
+    let rafId = 0
+    let lastScrolled = false
+
+    const updateScroll = () => {
+      rafId = 0
       const y = window.scrollY
-      setScrolled(y > 8)
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0)
+      const nextScrolled = y > 8
+      if (nextScrolled !== lastScrolled) {
+        lastScrolled = nextScrolled
+        setScrolled(nextScrolled)
+      }
+      const bar = progressRef.current
+      if (bar) {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`
+      }
     }
 
-    onScroll()
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScroll)
+    }
+
+    updateScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
 
     const sectionIds = links.map((l) => l.href.slice(1))
@@ -57,6 +72,7 @@ export function SiteNav() {
     })
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener('scroll', onScroll)
       observers.forEach((o) => o.disconnect())
     }
@@ -78,11 +94,12 @@ export function SiteNav() {
             : 'border-border/50 bg-card/60 shadow-sm shadow-foreground/5 backdrop-blur-md',
         )}
       >
-        {/* Scroll progress bar */}
+        {/* Scroll progress bar (updated via ref to avoid scroll re-renders) */}
         <span
+          ref={progressRef}
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-gradient-to-r from-primary via-chart-4 to-chart-2 transition-transform duration-150 ease-out"
-          style={{ transform: `scaleX(${progress})` }}
+          className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-primary via-chart-2 to-primary"
+          style={{ transform: 'scaleX(0)' }}
         />
 
         {/* Brand */}
@@ -158,9 +175,6 @@ export function SiteNav() {
           </button>
         </div>
       </nav>
-
-      {/* Festive twinkling fairy lights draped beneath the navbar */}
-      <ChristmasStringLights />
 
       {/* Mobile Menu */}
       {open && (

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { CheckCircle2, MessageSquareHeart, Send } from 'lucide-react'
-import { SnowCap } from './christmas-effects'
 
 const FORM_ACTION =
   'https://docs.google.com/forms/d/e/1FAIpQLSc9WTqgK20fsI45YsG-YVNNEMRBiIwnxoxve4grisiH0dE8uA/formResponse'
@@ -55,17 +54,24 @@ export function FeedbackBox() {
   const normalizedValue = message.replace(/\s*\r?\n\s*/g, ' ').trim()
 
   return (
-    <div className="relative mt-6">
-      <SnowCap className="absolute -top-2.5 left-4 right-4 z-20 w-[calc(100%-2rem)]" />
-      <div className="border-glow-frame shadow-lg shadow-foreground/5 transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/15 focus-within:shadow-2xl focus-within:shadow-primary/18">
-        <div className="relative overflow-hidden bg-card/90 p-6 backdrop-blur-xl md:p-8">
+    <div className="mt-6">
+      <div className="border-glow-frame shadow-lg shadow-foreground/5 transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/12 focus-within:shadow-2xl focus-within:shadow-primary/15">
+        <div className="relative overflow-hidden bg-card/95 p-6 md:p-8">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full bg-primary/[0.10] blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, color-mix(in oklch, var(--primary) 13%, transparent) 0%, transparent 68%)',
+          }}
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-14 -left-14 h-40 w-40 rounded-full bg-chart-3/[0.10] blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, color-mix(in oklch, var(--chart-3) 12%, transparent) 0%, transparent 68%)',
+          }}
         />
 
         <div className="relative">

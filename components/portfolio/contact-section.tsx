@@ -1,7 +1,6 @@
 import { ArrowUpRight, Mail, Globe, Contact, Send } from 'lucide-react'
 import { Reveal } from './reveal'
 import { SpotlightCard } from './spotlight-card'
-import { SnowCap } from './christmas-effects'
 
 const contacts = [
   {
@@ -34,17 +33,23 @@ export function ContactSection() {
   return (
     <section id="contacts" className="scroll-mt-24">
       <Reveal direction="scale">
-        <div className="relative">
-          <SnowCap className="absolute -top-2.5 left-4 right-4 z-20 w-[calc(100%-2rem)]" />
-          <div className="border-glow-frame shadow-xl shadow-foreground/5">
-          <div className="relative overflow-hidden bg-card/90 p-6 backdrop-blur-xl sm:p-8 md:p-12">
+        <div className="border-glow-frame shadow-xl shadow-foreground/5">
+          <div className="relative overflow-hidden bg-card/95 p-6 sm:p-8 md:p-12">
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary/[0.14] blur-3xl"
+              className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, color-mix(in oklch, var(--primary) 16%, transparent) 0%, transparent 68%)',
+              }}
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-20 -left-20 h-60 w-60 rounded-full bg-chart-2/[0.14] blur-3xl"
+              className="pointer-events-none absolute -bottom-28 -left-28 h-80 w-80 rounded-full"
+              style={{
+                background:
+                  'radial-gradient(circle, color-mix(in oklch, var(--chart-2) 16%, transparent) 0%, transparent 68%)',
+              }}
             />
 
             <div className="relative">
@@ -67,7 +72,7 @@ export function ContactSection() {
                     <Reveal key={contact.label} delay={index * 70} direction="up">
                       <SpotlightCard
                         tiltStrength={4}
-                        className="glass-rim rounded-2xl border border-border/80 bg-background/85 backdrop-blur-sm hover:border-primary/45 hover:shadow-lg hover:shadow-primary/12"
+                        className="glass-rim rounded-2xl border border-border/80 bg-background/95 hover:border-primary/45 hover:shadow-lg hover:shadow-primary/12"
                       >
                         <a
                           href={contact.href}
@@ -96,7 +101,6 @@ export function ContactSection() {
                 })}
               </div>
             </div>
-          </div>
           </div>
         </div>
       </Reveal>
